@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal positive orders are allowed. Order zero and negative orders are outside this log-concavity clause.",
+      "clause": "real-positive-orders",
+      "conclusion": "For every eligible order and scale pair the target asserts concavity of the logarithm as a function of x.",
+      "definitions": "The two orders index the first-kind modified Bessel functions in the numerator and denominator.",
+      "dependencies": "The order comparisons use the real order. Strict positivity of ν1 follows from the two given comparisons.",
+      "hypotheses": "The ordered hypotheses 0 < ν2 and ν2 ≤ ν1 express exactly the final sentence ν1 ≥ ν2 > 0.",
+      "nonvacuity": "Taking ν1 = ν2 = 1 and a1 = a2 = 1 meets every parameter hypothesis.",
+      "quantifiers": "Every real ν1 and ν2 is covered together with every pair of real scales.",
+      "scope_and_credit": "The positive order threshold belongs to the final sentence of Karp, Vishnyakova and Zhang’s Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Scale equality at a positive value is retained. A zero scale is excluded by strict positivity and ordering.",
+      "clause": "ordered-positive-scales",
+      "conclusion": "The concavity assertion uses these fixed scale parameters throughout the positive half-line.",
+      "definitions": "The scale a1 multiplies x in the numerator and a2 multiplies x in the denominator.",
+      "dependencies": "The scale inequalities and x > 0 imply both Bessel arguments are strictly positive.",
+      "hypotheses": "Lean assumes 0 < a1 and a1 ≤ a2, which also gives a2 > 0 and matches the stated scale range.",
+      "nonvacuity": "The choice a1 = 1 and a2 = 2 with ν1 = ν2 = 1 is an eligible tuple with unequal scales.",
+      "quantifiers": "The same universal binder quantifies both scale parameters a1 and a2 over the real numbers.",
+      "scope_and_credit": "The scale condition comes from the opening of Conjecture 1 and carries into its final sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal orders or equal scales leave the quotient defined. Both equalities together give the constant one.",
+      "clause": "bessel-ratio",
+      "conclusion": "The real logarithm is applied to the quotient as a whole, with the displayed numerator and denominator in order.",
+      "definitions": "The ratio is I at order ν1 and argument a1 x divided by I at order ν2 and argument a2 x.",
+      "dependencies": "The quotient uses the real-valued series defined in Target.lean and ordinary real division and logarithm from Mathlib.",
+      "hypotheses": "The order and scale hypotheses and x > 0 give positive-order, positive-argument instances of both series.",
+      "nonvacuity": "On every allowed x the denominator is positive and the quotient is positive, so the logarithm has its ordinary domain.",
+      "quantifiers": "For each admissible parameter tuple the displayed function is evaluated at x throughout Set.Ioi 0.",
+      "scope_and_credit": "The authors display this quotient in Conjecture 1 and use it for both the unimodality and log-concavity clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded from the domain. ConcaveOn includes coincident points and convex weights equal to zero or one.",
+      "clause": "log-concavity",
+      "conclusion": "The asserted direction is concavity, so the log value at a convex combination is at least the corresponding average.",
+      "definitions": "Log-concavity of this positive ratio means concavity of its natural logarithm. Set.Ioi 0 is the open positive half-line.",
+      "dependencies": "Mathlib supplies ConcaveOn and Real.log. Positivity of the series values gives the usual real log-concavity reading.",
+      "hypotheses": "Both orders and both scaled arguments are positive. The series are positive at those inputs.",
+      "nonvacuity": "The open positive half-line is convex and contains distinct points such as 1 and 2, so interior midpoint tests occur.",
+      "quantifiers": "For each admissible real tuple ConcaveOn compares all points in the given interval and their convex combinations.",
+      "scope_and_credit": "The target records the affirmative final clause of Conjecture 1. The later TrureTuring result proves its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 0 term is present. The positive argument avoids evaluating the real power at zero in the target.",
+      "clause": "first-kind-bessel-series",
+      "conclusion": "The two calls in the quotient use this same first-kind series with their respective order and scaled argument.",
+      "definitions": "Each term divides (z/2) to the real power 2k+ν by the product of the cast factorial and Γ(k+ν+1).",
+      "dependencies": "The definition uses Mathlib infinite summation, real powers, natural factorial, and the real Euler gamma function.",
+      "hypotheses": "Every use in the proposition has ν > 0 and z > 0, as stated in the frozen definition.",
+      "nonvacuity": "The successive term ratio tends to zero for each allowed input, and each term is positive, including the k = 0 term.",
+      "quantifiers": "The series takes real order ν and argument z, with the summation index ranging over all natural k from zero.",
+      "scope_and_credit": "The series is the standard Iν series invoked by the authors after equation (8) on page 11, as recorded in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lower index k = 0 the argument is ν+1, still in the positive gamma domain.",
+      "clause": "euler-gamma-denominator",
+      "conclusion": "The gamma value multiplies k! in the denominator, preserving the displayed term formula.",
+      "definitions": "The readme’s Γ denotes the Euler gamma function. The corresponding target symbol is Real.Gamma.",
+      "dependencies": "Mathlib provides the real Euler gamma function and the real cast of k.factorial directly.",
+      "hypotheses": "Since k ≥ 0 and ν > 0, the gamma argument is strictly greater than one.",
+      "nonvacuity": "On these arguments Euler gamma is positive and k! is positive, so the term denominators are nonzero.",
+      "quantifiers": "The gamma factor is evaluated at k+ν+1 for every natural index and each eligible real order.",
+      "scope_and_credit": "The gamma factor agrees with the standard Bessel series used on page 11 of the fixed paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73b0efcbb1b90e53abbd0584cbd19af27131d9fdc674869687b25a9e3a6035da",
+  "repository": "lean4human/L4H-20261210-003830-32BB-KVZBesselRatioLogConcavity",
+  "reviewer_operation": "site-review-bT5NwemGZB-g-5KztyWjScnhI1PFtIdvCWba3aTWsrU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence of Conjecture 1 on page 12 supplies log-concavity with ν1 ≥ ν2 > 0 and inherits the ratio and ordered positive scales from its preceding sentence. The positive order bound implies ν2 > −1. The ratio is independent of b and b = 0 is admissible, so omitting that parameter preserves the proposition in both directions. Page 11 invokes the first-kind Bessel expansion. Its real-order series, the positive domain and the concavity of the log of the positive quotient are all anchored to the frozen README and Target.lean. The distinct unimodality question retains its own source coordinate.",
+  "source_digest": "799c9a699b1ff3b9634616242c120a8d32fa382dfd6a7e5c9bf27aec8d8887d0",
+  "target_id": "proposition"
+}

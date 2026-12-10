@@ -24,6 +24,30 @@
           "value": "该猜想询问，当两个第一类修正贝塞尔函数的正阶与正尺度分别满足给定次序时，比值的对数是否在整个正半轴上满足凹性不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Both equality cases ν1 = ν2 and a1 = a2 are included. The strictly positive lower bounds exclude ν2 = 0, a1 = 0 and x = 0. Equal order and scale give a constant ratio on the domain.",
+        "correspondence": {
+          "conclusion": "For every such tuple, the natural logarithm of the ratio is concave as a real function of x over the positive half-line. The Lean target expresses exactly that affirmative proposition.",
+          "correspondence": "Target.lean uses the same indexed summand and divisor as the frozen series, evaluates the numerator at (ν1, a1 x) and denominator at (ν2, a2 x), and applies ConcaveOn to the real log of their quotient on Set.Ioi 0.",
+          "definitions": "The series in the frozen manuscript agrees with the standard first-kind Bessel series invoked after equation (8) on page 11. The index runs from zero and the gamma factor is the ordinary Euler gamma function.",
+          "hypotheses": "All four parameters are real. The order conditions are 0 < ν2 and ν2 ≤ ν1, so ν2 > −1 follows. The scale conditions are 0 < a1 and a1 ≤ a2. The auxiliary b in Conjecture 1 is absent from the ratio, so the universal assertion for b ≥ 0 is equivalent by taking b = 0 and generalizing.",
+          "reviewer": "site-review-bT5NwemGZB-g-5KztyWjScnhI1PFtIdvCWba3aTWsrU",
+          "scope": "The reviewed clause asks for log-concavity with positive orders. The first sentence separately asks for unimodality with ν2 > −1. The fixed upstream result negates the reviewed log-concavity proposition.",
+          "source_statement": "The selected clause is the last sentence of Conjecture 1 in §4 on printed and PDF page 12 of arXiv:2408.01755v2. The displayed ratio and scale condition in the preceding sentence supply its referent and scale range."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib for real powers, factorial casts, Real.Gamma, infinite summation, Real.log and ConcaveOn. The later disproof is supplied by the independently pinned TrureTuring declaration.",
+        "domains": "The orders, scales and argument x are real. The argument domain is x > 0 and both scaled inputs are positive. The sum runs over the natural numbers including zero.",
+        "evidence": {
+          "audit_sha256": "8e51484e2fd8f2c0c965abfb612c49e3fbfd7a6f0d46bddd826d2aeeee62aea2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "73b0efcbb1b90e53abbd0584cbd19af27131d9fdc674869687b25a9e3a6035da"
+        },
+        "nonvacuity": "For example, ν1 = ν2 = 1 and a1 = a2 = 1 satisfy the hypotheses. Each series converges by the term ratio test and has a positive zeroth term, ensuring positive denominators and a positive quotient for all allowed arguments.",
+        "preparer": "site-publication-c6ce758ff445ea1f058e79b9c639d5b3e1a0e836",
+        "reviewer": "site-review-bT5NwemGZB-g-5KztyWjScnhI1PFtIdvCWba3aTWsrU",
+        "source_sha256": "799c9a699b1ff3b9634616242c120a8d32fa382dfd6a7e5c9bf27aec8d8887d0",
+        "target_digest": "f05cd5a343870a4b3797480ebdffc5e28c1fa976ddfc927b31b70aa36c82fdd3"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -36,7 +60,7 @@
         "revision": "c6ce758ff445ea1f058e79b9c639d5b3e1a0e836",
         "sha256": "799c9a699b1ff3b9634616242c120a8d32fa382dfd6a7e5c9bf27aec8d8887d0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f05cd5a343870a4b3797480ebdffc5e28c1fa976ddfc927b31b70aa36c82fdd3"
     }
   }

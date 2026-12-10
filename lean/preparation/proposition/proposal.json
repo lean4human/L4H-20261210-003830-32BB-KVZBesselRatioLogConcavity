@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all real orders $\\nu_1\\ge\\nu_2>0$",
+      "id": "real-positive-orders",
+      "lean_fragment": "∀ ν1 ν2 a1 a2 : ℝ, 0 < ν2 → ν2 ≤ ν1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and real scales $0<a_1\\le a_2$, is the ratio",
+      "id": "ordered-positive-scales",
+      "lean_fragment": "0 < a1 → a1 ≤ a2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nx\\longmapsto \\frac{I_{\\nu_1}(a_1x)}{I_{\\nu_2}(a_2x)}\n$$",
+      "id": "bessel-ratio",
+      "lean_fragment": "    ConcaveOn ℝ (Set.Ioi 0)\n      (fun x => Real.log (kvzModifiedBesselI ν1 (a1 * x) / kvzModifiedBesselI ν2 (a2 * x)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "log-concave on $(0,\\infty)$? Equivalently, is the natural logarithm of this positive ratio concave on that interval?",
+      "id": "log-concavity",
+      "lean_fragment": "    ConcaveOn ℝ (Set.Ioi 0)\n      (fun x => Real.log (kvzModifiedBesselI ν1 (a1 * x) / kvzModifiedBesselI ν2 (a2 * x)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $\\nu>0$ and $z>0$, the modified Bessel function of the first kind is given by\n\n$$\nI_\\nu(z)=\\sum_{k=0}^{\\infty}\\frac{(z/2)^{2k+\\nu}}{k!\\,\\Gamma(k+\\nu+1)}.\n$$",
+      "id": "first-kind-bessel-series",
+      "lean_fragment": "noncomputable def kvzModifiedBesselI (ν z : ℝ) : ℝ :=\n  ∑' k : ℕ, (z / 2) ^ ((2 * k : ℕ) + ν) /\n    ((k.factorial : ℝ) * Real.Gamma (k + ν + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\Gamma$ is the Euler gamma function.",
+      "id": "euler-gamma-denominator",
+      "lean_fragment": "((k.factorial : ℝ) * Real.Gamma (k + ν + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6ce758ff445ea1f058e79b9c639d5b3e1a0e836",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the four real parameters and their order constraints explicit, defines the positive ratio by the first-kind Bessel series, and records the universal concavity assertion for its logarithm.",
+      "credit": "Dmitrii Karp, Anna Vishnyakova and Yi Zhang proposed the assertion in Conjecture 1 of arXiv:2408.01755v2. TrureTuring contributors later supplied the formal refutation in the cited fixed revision.",
+      "motivation": "The paper studies when ratios of functional series preserve unimodality and asks whether this Bessel ratio satisfies log-concavity over the entire positive half-line.",
+      "statement": "For all real orders $\\nu_1\\ge\\nu_2>0$ and real scales $0<a_1\\le a_2$, is the ratio\n\n$$\nx\\longmapsto \\frac{I_{\\nu_1}(a_1x)}{I_{\\nu_2}(a_2x)}\n$$\n\nlog-concave on $(0,\\infty)$? Equivalently, is the natural logarithm of this positive ratio concave on that interval?",
+      "title": "Karp–Vishnyakova–Zhang Conjecture 1 on Log-Concavity of Modified Bessel Ratios"
+    },
+    "zh": {
+      "contribution": "形式化目标保留四个实参数的全称量词和次序，用第一类修正贝塞尔函数的级数定义正比值，并将其自然对数在正半轴上的凹性写成 Lean 命题。",
+      "credit": "Dmitrii Karp、Anna Vishnyakova 和 Yi Zhang 在 arXiv:2408.01755v2 的猜想 1 提出该断言。TrureTuring 贡献者在所引固定提交中给出形式化否证。",
+      "motivation": "论文研究函数级数比值的单峰性保持，并进一步询问这组修正贝塞尔函数比值是否在整个正半轴上对数凹。",
+      "statement": "对任意实数阶 $\\nu_1\\ge\\nu_2>0$ 和实数尺度 $0<a_1\\le a_2$，比值函数\n\n$$\nx\\longmapsto \\frac{I_{\\nu_1}(a_1x)}{I_{\\nu_2}(a_2x)}\n$$\n\n在 $(0,\\infty)$ 上是否对数凹？等价地，该正比值的自然对数在此区间上是否为凹函数？",
+      "title": "Karp–Vishnyakova–Zhang 猜想 1 的修正贝塞尔函数比值对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003830-32BB-KVZBesselRatioLogConcavity",
+  "review_scope": {
+    "boundary_cases": "Both equality cases ν1 = ν2 and a1 = a2 are included. The strictly positive lower bounds exclude ν2 = 0, a1 = 0 and x = 0. Equal order and scale give a constant ratio on the domain.",
+    "correspondence": {
+      "conclusion": "For every such tuple, the natural logarithm of the ratio is concave as a real function of x over the positive half-line. The Lean target expresses exactly that affirmative proposition.",
+      "correspondence": "Target.lean uses the same indexed summand and divisor as the frozen series, evaluates the numerator at (ν1, a1 x) and denominator at (ν2, a2 x), and applies ConcaveOn to the real log of their quotient on Set.Ioi 0.",
+      "definitions": "The series in the frozen manuscript agrees with the standard first-kind Bessel series invoked after equation (8) on page 11. The index runs from zero and the gamma factor is the ordinary Euler gamma function.",
+      "hypotheses": "All four parameters are real. The order conditions are 0 < ν2 and ν2 ≤ ν1, so ν2 > −1 follows. The scale conditions are 0 < a1 and a1 ≤ a2. The auxiliary b in Conjecture 1 is absent from the ratio, so the universal assertion for b ≥ 0 is equivalent by taking b = 0 and generalizing.",
+      "reviewer": "site-review-bT5NwemGZB-g-5KztyWjScnhI1PFtIdvCWba3aTWsrU",
+      "scope": "The reviewed clause asks for log-concavity with positive orders. The first sentence separately asks for unimodality with ν2 > −1. The fixed upstream result negates the reviewed log-concavity proposition.",
+      "source_statement": "The selected clause is the last sentence of Conjecture 1 in §4 on printed and PDF page 12 of arXiv:2408.01755v2. The displayed ratio and scale condition in the preceding sentence supply its referent and scale range."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib for real powers, factorial casts, Real.Gamma, infinite summation, Real.log and ConcaveOn. The later disproof is supplied by the independently pinned TrureTuring declaration.",
+    "domains": "The orders, scales and argument x are real. The argument domain is x > 0 and both scaled inputs are positive. The sum runs over the natural numbers including zero.",
+    "nonvacuity": "For example, ν1 = ν2 = 1 and a1 = a2 = 1 satisfy the hypotheses. Each series converges by the term ratio test and has a positive zeroth term, ensuring positive denominators and a positive quotient for all allowed arguments.",
+    "preparer": "site-publication-c6ce758ff445ea1f058e79b9c639d5b3e1a0e836",
+    "reviewer": "site-review-bT5NwemGZB-g-5KztyWjScnhI1PFtIdvCWba3aTWsrU",
+    "source_sha256": "799c9a699b1ff3b9634616242c120a8d32fa382dfd6a7e5c9bf27aec8d8887d0",
+    "target_digest": "f05cd5a343870a4b3797480ebdffc5e28c1fa976ddfc927b31b70aa36c82fdd3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Anna Vishnyakova",
+      "Yi Zhang"
+    ],
+    "locator": "arXiv:2408.01755v2, §4, printed and PDF p. 12, Conjecture 1, final sentence on log-concavity.",
+    "path": "README.md",
+    "prior_credit": "Karp, Vishnyakova and Zhang proved unimodality for even nonnegative order differences on p. 11 and proposed log-concavity in Conjecture 1. The cited TrureTuring theorem refutes the full log-concavity assertion at $\\nu_1=\\nu_2=1/10$, $a_1=1$ and $a_2=2$.",
+    "revision": "c6ce758ff445ea1f058e79b9c639d5b3e1a0e836",
+    "sha256": "799c9a699b1ff3b9634616242c120a8d32fa382dfd6a7e5c9bf27aec8d8887d0"
+  },
+  "source_digest": "799c9a699b1ff3b9634616242c120a8d32fa382dfd6a7e5c9bf27aec8d8887d0",
+  "sources": {
+    "README.md": {
+      "sha256": "799c9a699b1ff3b9634616242c120a8d32fa382dfd6a7e5c9bf27aec8d8887d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def kvzModifiedBesselI (ν z : ℝ) : ℝ :=\n  ∑' k : ℕ, (z / 2) ^ ((2 * k : ℕ) + ν) /\n    ((k.factorial : ℝ) * Real.Gamma (k + ν + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ ν1 ν2 a1 a2 : ℝ, 0 < ν2 → ν2 ≤ ν1 → 0 < a1 → a1 ≤ a2 →\n    ConcaveOn ℝ (Set.Ioi 0)\n      (fun x => Real.log (kvzModifiedBesselI ν1 (a1 * x) / kvzModifiedBesselI ν2 (a2 * x)))\n",
+    "state": "preparing",
+    "target_digest": "f05cd5a343870a4b3797480ebdffc5e28c1fa976ddfc927b31b70aa36c82fdd3"
+  },
+  "target_id": "proposition"
+}
